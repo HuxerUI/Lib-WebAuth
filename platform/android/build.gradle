@@ -1,0 +1,38 @@
+plugins {
+    id "com.android.library"
+}
+
+dependencies {
+    implementation "androidx.browser:browser:1.8.0"
+
+    if (rootProject.findProject(":HuxerUI") != null) {
+        compileOnly project(":HuxerUI")
+    } else {
+        def sdkHome = providers.environmentVariable("HUXERUI_HOME")
+        if (rootProject.gradle.ext.has("huxeruiAndroidArchive")) {
+            compileOnly files(rootProject.gradle.ext.huxeruiAndroidArchive)
+        } else if (sdkHome.isPresent()) {
+            compileOnly files("${sdkHome.get()}/share/huxerui/platform/android/HuxerUI.aar")
+        }
+    }
+    testImplementation "junit:junit:4.13.2"
+}
+
+android {
+    namespace = "org.huxerui.lib.webauth"
+    compileSdk = 36
+
+    defaultConfig {
+        minSdk = 23
+        consumerProguardFiles "consumer-rules.pro"
+    }
+
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_1_8
+        targetCompatibility = JavaVersion.VERSION_1_8
+    }
+
+    testOptions {
+        unitTests.returnDefaultValues = true
+    }
+}

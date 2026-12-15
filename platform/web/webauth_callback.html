@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Authentication Complete</title>
+</head>
+<body>
+  <p>Completing sign-in...</p>
+  <script>
+    (function () {
+      var message = {
+        type: "huxerui.webauth.callback",
+        url: window.location.href,
+        popupName: window.name || ""
+      };
+      if (typeof BroadcastChannel === "function") {
+        try {
+          var channel = new BroadcastChannel("huxerui.webauth.callback");
+          channel.postMessage(message);
+          channel.close();
+        } catch (_) {
+        }
+      }
+      if (window.opener && window.opener !== window) {
+        try {
+          window.opener.postMessage(message, window.location.origin);
+        } catch (_) {
+        }
+      }
+      window.close();
+    })();
+  </script>
+</body>
+</html>

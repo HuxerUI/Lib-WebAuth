@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=WebAuth Preview
+Exec=example_web_auth
+Icon=example_web_auth
+Categories=Utility;
+Terminal=false

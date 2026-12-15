@@ -1,0 +1,55 @@
+[package]
+name     = "WebAuth"
+version  = "0.1.0"
+standard = "c++23"
+
+[package.metadata.huxerui]
+library   = "HuxerUI::WebAuth"
+resources = "resources"
+name      = "WebAuth"
+id        = "org.huxerui.lib.webauth"
+namespace = "huxerui::webauth"
+cpp_modules_gen = false
+
+[dependencies]
+huxerui.huxerui = "0.7.0"
+
+[targets.huxerui_webauth]
+kind = "lib"
+
+[lib]
+path = "modules/WebAuth.cppm"
+
+[build]
+sources      = []
+include_dirs = ["include"]
+
+[target.windows.build]
+sources = ["platform/windows/src/web_auth_windows.cpp"]
+defines = ["UNICODE", "_UNICODE", "NOMINMAX", "WIN32_LEAN_AND_MEAN", "WINVER=0x0A00", "_WIN32_WINNT=0x0A00"]
+
+[target.windows.runtime]
+libraries = ["bcrypt", "shell32", "ws2_32"]
+
+[target.macos.build]
+sources  = ["platform/macos/src/web_auth_macos.mm"]
+cxxflags = ["-fobjc-arc"]
+
+[target.macos.runtime]
+frameworks = ["AppKit", "AuthenticationServices", "Foundation", "Security"]
+
+[target.'cfg(os = "ios")'.build]
+sources  = ["platform/ios/src/web_auth_ios.mm"]
+cxxflags = ["-fobjc-arc"]
+
+[target.'cfg(os = "ios")'.runtime]
+frameworks = ["AuthenticationServices", "Foundation", "Security", "UIKit"]
+
+[target.'cfg(env = "android")'.build]
+sources = ["platform/android/src/main/cpp/web_auth_android.cpp"]
+
+[target.'cfg(os = "emscripten")'.build]
+sources = ["platform/web/src/web_auth_web.cpp"]
+
+[target.'cfg(all(os = "linux", not(env = "android")))'.build]
+sources = ["platform/linux/src/web_auth_linux.cpp"]

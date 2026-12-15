@@ -1,0 +1,4 @@
+-keep class org.huxerui.lib.webauth.WebAuthModule { *; }
+-keep class org.huxerui.lib.webauth.WebAuthModule$WindowFactory { *; }
+-keep class org.huxerui.lib.webauth.WebAuthTrampolineActivity { *; }
+-keep class org.huxerui.lib.webauth.WebAuthCallbackActivity { *; }
