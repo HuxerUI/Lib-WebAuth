@@ -213,7 +213,7 @@ View SectionCard(std::string title, std::string subtitle, std::vector<View> chil
           Spacing(10.0F),
           Padding(16.0F),
           Background(theme.colors.surface),
-          Border{.color = WithAlpha(theme.colors.outline, 0.22F), .width = 1.0F},
+          Border(WithAlpha(theme.colors.outline, 0.22F), 1.0F),
           CornerRadius(14.0F));
 }
 
@@ -231,7 +231,7 @@ View CapabilityPill(std::string label, bool supported) {
           Foreground(fg),
           Padding(EdgeInsets::Symmetric(10.0F, 5.0F)),
           Background(bg),
-          Border{.color = border, .width = 1.0F},
+          Border(border, 1.0F),
           CornerRadius(999.0F));
 }
 
@@ -305,7 +305,7 @@ View StatusBanner(const std::shared_ptr<PreviewModel>& model) {
           Spacing(4.0F),
           Padding(14.0F),
           Background(bg),
-          Border{.color = border, .width = 1.0F},
+          Border(border, 1.0F),
           CornerRadius(12.0F));
 }
 
