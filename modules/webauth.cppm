@@ -5,7 +5,7 @@ module;
 #include <typeinfo>
 #include <huxerui/webauth.h>
 
-export module WebAuth;
+export module huxerui.webauth;
 
 export import huxerui;
 

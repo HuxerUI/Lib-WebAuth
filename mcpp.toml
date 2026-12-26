@@ -1,7 +1,11 @@
 [package]
-name     = "WebAuth"
+namespace   = "huxerui"
+name     = "webauth"
 version  = "0.1.0"
 standard = "c++23"
+license     = "MIT"
+repo        = "https://github.com/HuxerUI/Lib-WebAuth"
+description = "Cross-platform system browser OAuth 2.0 / OIDC authentication library for HuxerUI"
 
 [package.metadata.huxerui]
 library   = "HuxerUI::WebAuth"
@@ -12,13 +16,13 @@ namespace = "huxerui::webauth"
 cpp_modules_gen = false
 
 [dependencies]
-huxerui.huxerui = "0.9.5"
+huxerui.huxerui = "0.9.6"
 
 [targets.huxerui_webauth]
 kind = "lib"
 
 [lib]
-path = "modules/WebAuth.cppm"
+path = "modules/webauth.cppm"
 
 [build]
 sources      = []
